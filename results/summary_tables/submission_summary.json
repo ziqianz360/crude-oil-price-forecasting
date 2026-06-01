@@ -1,0 +1,295 @@
+{
+  "model_rows": [
+    {
+      "Model": "LightGBM",
+      "Accuracy": "0.4982",
+      "Precision": "0.5019",
+      "Recall": "0.9571",
+      "F1": "0.6585",
+      "AUC": "0.4670",
+      "Selected hyperparameters": "{'learning_rate': 0.05, 'num_leaves': 63}"
+    },
+    {
+      "Model": "CNN",
+      "Accuracy": "0.4765",
+      "Precision": "0.4872",
+      "Recall": "0.6786",
+      "F1": "0.5672",
+      "AUC": "0.4478",
+      "Selected hyperparameters": "{'learning_rate': 0.001, 'batch_size': 64, 'epochs': 15}"
+    },
+    {
+      "Model": "RNN",
+      "Accuracy": "0.5162",
+      "Precision": "0.5143",
+      "Recall": "0.7714",
+      "F1": "0.6171",
+      "AUC": "0.5250",
+      "Selected hyperparameters": "{'learning_rate': 0.005, 'hidden_size': 16, 'epochs': 15}"
+    },
+    {
+      "Model": "BiLSTM",
+      "Accuracy": "0.4765",
+      "Precision": "0.4820",
+      "Recall": "0.4786",
+      "F1": "0.4803",
+      "AUC": "0.4886",
+      "Selected hyperparameters": "{'learning_rate': 0.001, 'hidden_size': 16, 'epochs': 15}"
+    }
+  ],
+  "sentiment_rows": [
+    {
+      "Feature set": "Price + Macro",
+      "Accuracy": "0.5285",
+      "Precision": "0.5915",
+      "Recall": "0.4038",
+      "F1": "0.4800",
+      "AUC": "0.5391"
+    },
+    {
+      "Feature set": "Price + Macro + Sentiment",
+      "Accuracy": "0.5337",
+      "Precision": "0.5854",
+      "Recall": "0.4615",
+      "F1": "0.5161",
+      "AUC": "0.5482"
+    }
+  ],
+  "strategy_rows": [
+    {
+      "Approach": "Volatility-targeted strategy",
+      "Total Return": "-12.12%",
+      "Annualized Return": "-11.09%",
+      "Annualized Volatility": "21.14%",
+      "Sharpe": "-0.5245",
+      "Max Drawdown": "-21.28%",
+      "Hit Rate": "41.52%",
+      "Average Turnover": "0.0400"
+    },
+    {
+      "Approach": "Buy and hold benchmark",
+      "Total Return": "-12.81%",
+      "Annualized Return": "-11.73%",
+      "Annualized Volatility": "31.22%",
+      "Sharpe": "-0.3757",
+      "Max Drawdown": "-29.78%",
+      "Hit Rate": "50.54%",
+      "Average Turnover": "0.0000"
+    }
+  ],
+  "strategy_metrics": {
+    "Total Return": -0.1212,
+    "Annualized Return": -0.1109,
+    "Annualized Volatility": 0.2114,
+    "Sharpe Ratio": -0.5245,
+    "Max Drawdown": -0.2128,
+    "Hit Rate": 0.4152,
+    "Average Turnover": 0.04
+  },
+  "signal_counts": {
+    "long_days": 252,
+    "short_days": 0,
+    "flat_days": 25
+  },
+  "buy_hold": {
+    "Total Return": -0.1281379786282335,
+    "Annualized Return": -0.11728092615864771,
+    "Annualized Volatility": 0.3121560821731961,
+    "Sharpe Ratio": -0.37571244917654933,
+    "Max Drawdown": -0.2978020911747201,
+    "Hit Rate": 0.5054151624548736
+  },
+  "saved_results": {
+    "preprocessing": {
+      "macro_tcode_transformations": {
+        "1": "Level",
+        "2": "First difference",
+        "3": "Second difference",
+        "4": "Log",
+        "5": "Log first difference",
+        "6": "Log second difference",
+        "7": "Percentage change"
+      },
+      "macro_shift_months": 1,
+      "lookback_days": 30,
+      "sentiment_approach": "Option A - Daily sentiment repeated across 30 timesteps"
+    },
+    "data": {
+      "train": {
+        "samples": 3096,
+        "with_sentiment": 1083,
+        "coverage_pct": 34.980620155038764,
+        "date_range": [
+          "2008-01-02 00:00:00",
+          "2019-12-31 00:00:00"
+        ]
+      },
+      "val": {
+        "samples": 527,
+        "with_sentiment": 415,
+        "coverage_pct": 78.74762808349146,
+        "date_range": [
+          "2020-01-01 00:00:00",
+          "2021-12-31 00:00:00"
+        ]
+      },
+      "test": {
+        "samples": 386,
+        "with_sentiment": 368,
+        "coverage_pct": 95.33678756476684,
+        "date_range": [
+          "2022-01-03 00:00:00",
+          "2023-06-15 00:00:00"
+        ]
+      }
+    },
+    "features": {
+      "baseline_dims": 960,
+      "enhanced_dims": 990,
+      "sentiment_features_added": 30
+    },
+    "test_results": {
+      "baseline": {
+        "model": "Baseline",
+        "accuracy": 0.5284974093264249,
+        "precision": 0.5915492957746479,
+        "recall": 0.40384615384615385,
+        "f1": 0.48,
+        "auc": 0.5390557476231633
+      },
+      "enhanced": {
+        "model": "With Sentiment",
+        "accuracy": 0.533678756476684,
+        "precision": 0.5853658536585366,
+        "recall": 0.46153846153846156,
+        "f1": 0.5161290322580645,
+        "auc": 0.5481579515989627
+      }
+    },
+    "feature_importance": {
+      "by_type": {
+        "price": {
+          "value": 780.3023210763931,
+          "pct": 3.198940842128913
+        },
+        "macro": {
+          "value": 22955.11810708046,
+          "pct": 94.10719776834226
+        },
+        "sentiment": {
+          "value": 657.1007088422775,
+          "pct": 2.6938613895288266
+        }
+      },
+      "top_features": [
+        {
+          "feature": "macro_30_t27",
+          "importance": 1018.0982820987701,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_0_t2",
+          "importance": 741.1044914722443,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_29_t24",
+          "importance": 309.0323295593262,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_27_t18",
+          "importance": 291.14757895469666,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_11_t3",
+          "importance": 286.71616208553314,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_18_t24",
+          "importance": 264.6075791120529,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_28_t21",
+          "importance": 259.8480600118637,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_25_t12",
+          "importance": 227.4718097448349,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_26_t15",
+          "importance": 224.1135493516922,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_7_t24",
+          "importance": 222.02617967128754,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_24_t9",
+          "importance": 219.57909977436066,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_3_t12",
+          "importance": 219.12903034687042,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_23_t6",
+          "importance": 215.25978004932404,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_0_t3",
+          "importance": 212.17944979667664,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_8_t27",
+          "importance": 211.6671404838562,
+          "type": "Macro"
+        },
+        {
+          "feature": "price_t0",
+          "importance": 208.96147906780243,
+          "type": "Price"
+        },
+        {
+          "feature": "macro_10_t0",
+          "importance": 202.31519031524658,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_12_t6",
+          "importance": 199.71830880641937,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_2_t9",
+          "importance": 197.93420958518982,
+          "type": "Macro"
+        },
+        {
+          "feature": "macro_13_t9",
+          "importance": 193.1381697654724,
+          "type": "Macro"
+        }
+      ]
+    }
+  },
+  "extracted_images": [
+    "/Users/zhuziqian/Desktop/VIP/final_submission/assets/strategy_1.png",
+    "/Users/zhuziqian/Desktop/VIP/final_submission/assets/strategy_2.png",
+    "/Users/zhuziqian/Desktop/VIP/final_submission/assets/strategy_3.png",
+    "/Users/zhuziqian/Desktop/VIP/final_submission/assets/sentiment_notebook_1.png",
+    "/Users/zhuziqian/Desktop/VIP/final_submission/assets/sentiment_notebook_2.png"
+  ]
+}

@@ -1,0 +1,3 @@
+Feature set,Accuracy,Precision,Recall,F1,AUC
+Price + Macro,0.5285,0.5915,0.4038,0.4800,0.5391
+Price + Macro + Sentiment,0.5337,0.5854,0.4615,0.5161,0.5482

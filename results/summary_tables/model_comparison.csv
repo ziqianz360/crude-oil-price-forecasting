@@ -1,0 +1,5 @@
+Model,Accuracy,Precision,Recall,F1,AUC,Selected hyperparameters
+LightGBM,0.4982,0.5019,0.9571,0.6585,0.4670,"{'learning_rate': 0.05, 'num_leaves': 63}"
+CNN,0.4765,0.4872,0.6786,0.5672,0.4478,"{'learning_rate': 0.001, 'batch_size': 64, 'epochs': 15}"
+RNN,0.5162,0.5143,0.7714,0.6171,0.5250,"{'learning_rate': 0.005, 'hidden_size': 16, 'epochs': 15}"
+BiLSTM,0.4765,0.4820,0.4786,0.4803,0.4886,"{'learning_rate': 0.001, 'hidden_size': 16, 'epochs': 15}"

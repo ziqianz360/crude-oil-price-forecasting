@@ -1,6 +1,20 @@
-# VIP Final Code Submission
+# Forecasting next-day WTI crude oil direction
 
-This zip package contains the final code used for the WTI crude oil direction forecasting project. The project predicts whether the next trading day is up or down using price history, FRED-MD macro variables, FinBERT oil-news sentiment, and a volatility-targeted trading strategy.
+Does oil news improve forecasts beyond price history and macroeconomic data? This study compares LightGBM, CNN, RNN and BiLSTM models using WTI prices and FRED-MD indicators, then adds FinBERT sentiment to each model.
+
+[Research report](docs/final_report_15_18_pages.md) · [Paired tests](results/four_model_sentiment_results/sentiment_statistical_comparison.csv) · [Model training](scripts/run_four_models_with_sentiment.py)
+
+## What the experiment found
+
+Adding sentiment changed accuracy by **+0.78 percentage points for CNN** and **+0.52 for BiLSTM**, compared with **−3.63 for LightGBM** and **−2.85 for RNN**. None of the four changes was statistically significant at the 5% level in paired McNemar tests.
+
+![Change in evaluation metrics after adding FinBERT sentiment to each model](results/four_model_sentiment_results/sentiment_delta_metrics.png)
+
+The [prediction frequencies](results/four_model_sentiment_results/predicted_up_rate.png) show why accuracy alone can mislead. Some neural models predicted almost exclusively one direction. In a separate [strategy backtest](results/summary_tables/strategy_summary.csv), volatility targeting reduced drawdown relative to buy-and-hold, but the Sharpe ratio remained negative.
+
+## Reproduction scope
+
+The saved tables and figures can be inspected directly. Retraining requires the original `vip_dataset_oil_with_sentiment/` directory. Raw datasets, trained models and generated Office files are excluded.
 
 ## Folder Structure
 
@@ -19,7 +33,7 @@ docs/
 
 ### `scripts/run_four_models_with_sentiment.py`
 
-Final modeling script. It trains and evaluates all four required models twice:
+Final modeling script. It trains and evaluates all four models twice:
 
 - Baseline: WTI price + FRED-MD macro features.
 - Enhanced: WTI price + FRED-MD macro features + FinBERT sentiment.
@@ -108,18 +122,3 @@ Summary outputs used for earlier report and presentation drafts:
 - `strategy_summary.csv`
 - `submission_summary.json`
 - `data_validation.json`
-
-## Important Findings
-
-- FinBERT sentiment was integrated into all four required models.
-- Sentiment effects were mixed:
-  - CNN and BiLSTM had very small accuracy gains.
-  - LightGBM and RNN declined in accuracy.
-  - None of the McNemar tests were significant at the 5% level.
-- Several neural models showed predicted-up bias or class collapse.
-- The volatility-targeted strategy reduced drawdown relative to buy-and-hold but still had a negative Sharpe ratio.
-
-## Files Not Included
-
-Large raw datasets, trained model binaries, full generated DOCX/PPTX deliverables, and cloned template repository internals are not included in this code zip. They remain in the main project folder. This package is intended as a compact code-and-results submission.
-
